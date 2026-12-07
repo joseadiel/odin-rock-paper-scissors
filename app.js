@@ -3,3 +3,8 @@ function getComputerChoice() {
   const random = Math.floor(Math.random() * hands.length);
   return hands[random];
 }
+
+function getHumanChoice() {
+  let player = prompt('Choose (Rock, Paper, Scissors)');
+  return player;
+}
