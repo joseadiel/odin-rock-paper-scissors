@@ -54,7 +54,65 @@ function getWinner() {
 }
 
 for (let i = 0; i < 5; i++) {
-  playGame();
+  // playGame();
 }
 
-getWinner();
+// getWinner();
+
+const body = document.querySelector('body');
+
+const container = document.createElement('div');
+container.classList.add('container');
+
+const display = document.createElement('div');
+display.classList.add('display');
+
+const result = document.createElement('div');
+result.classList.add('result');
+
+const humanResult = document.createElement('p');
+humanResult.textContent = 'Human';
+
+const computeResult = document.createElement('p');
+computeResult.textContent = 'Computer';
+
+const points = document.createElement('div');
+points.classList.add('points');
+
+const humanPoints = document.createElement('p');
+humanPoints.textContent = `Human: ${humanScore}`;
+
+const computerPoints = document.createElement('p');
+computerPoints.textContent = `Computer: ${computerScore}`;
+
+const buttons = document.createElement('div');
+buttons.classList.add('buttons');
+
+body.appendChild(container);
+container.appendChild(display);
+container.appendChild(buttons);
+display.appendChild(result);
+display.appendChild(points);
+result.appendChild(humanResult);
+result.appendChild(computeResult);
+points.appendChild(humanPoints);
+points.appendChild(computerPoints);
+
+const rock = document.createElement('button');
+rock.id = 'rock';
+rock.classList.add('btn');
+rock.textContent = 'Rock';
+
+const paper = document.createElement('button');
+paper.id = 'paper';
+paper.classList.add('btn');
+paper.textContent = 'Paper';
+
+const scissors = document.createElement('button');
+scissors.id = 'scissors';
+scissors.classList.add('btn');
+scissors.textContent = 'Scissors';
+
+buttons.appendChild(rock);
+buttons.appendChild(paper);
+buttons.appendChild(scissors);
