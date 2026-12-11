@@ -4,60 +4,30 @@ function getComputerChoice() {
   return hands[random];
 }
 
-function getHumanChoice() {
-  let player = prompt('Choose (Rock, Paper, Scissors)');
-  return player;
-}
-
 let humanScore = 0;
 let computerScore = 0;
 
-function playGame() {
-  function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-
-    if (
-      (computerChoice === 'rock' && humanChoice === 'paper') ||
-      (computerChoice === 'paper' && humanChoice === 'scissors') ||
-      (computerChoice === 'scissors' && humanChoice === 'rock')
-    ) {
-      humanScore++;
-      alert(`Human: ${humanChoice}\nComputer: ${computerChoice}`);
-      alert(`Human: ${humanScore}\nComputer: ${computerScore}`);
-    } else if (
-      (humanChoice === 'rock' && computerChoice === 'paper') ||
-      (humanChoice === 'paper' && computerChoice === 'scissors') ||
-      (humanChoice === 'scissors' && computerChoice === 'rock')
-    ) {
-      computerScore++;
-      alert(`Computer: ${computerChoice}\nHuman: ${humanChoice}`);
-      alert(`Computer: ${computerScore}\nHuman: ${humanScore}`);
-    } else {
-      alert('Tie');
-    }
+function playRound(humanChoice, computerChoice) {
+  if (
+    (humanChoice === 'rock' && computerChoice === 'scissors') ||
+    (humanChoice === 'paper' && computerChoice === 'rock') ||
+    (humanChoice === 'scissors' && computerChoice === 'paper')
+  ) {
+    humanPoints.textContent = `Human: ${++humanScore}`;
+  } else if (
+    (computerChoice === 'rock' && humanChoice === 'scissors') ||
+    (computerChoice === 'paper' && humanChoice === 'rock') ||
+    (computerChoice === 'scissors' && humanChoice === 'paper')
+  ) {
+    computerPoints.textContent = `Computer: ${++computerScore}`;
   }
 
-  const humanSelection = getHumanChoice();
-  const computerSelection = getComputerChoice();
-
-  playRound(humanSelection, computerSelection);
-}
-
-function getWinner() {
-  if (humanScore > computerScore) {
-    alert(`You won!`);
-  } else if (computerScore > humanScore) {
-    alert(`You lost!`);
-  } else {
-    alert(`Tie!`);
+  if (humanScore === 5) {
+    message.textContent = 'The winner is: Human';
+  } else if (computerScore === 5) {
+    message.textContent = 'The winner is: Computer';
   }
 }
-
-for (let i = 0; i < 5; i++) {
-  // playGame();
-}
-
-// getWinner();
 
 const body = document.querySelector('body');
 
@@ -70,11 +40,11 @@ display.classList.add('display');
 const result = document.createElement('div');
 result.classList.add('result');
 
-const humanResult = document.createElement('p');
-humanResult.textContent = 'Human';
-
+const humanResult = document.createElement('img');
 const computeResult = document.createElement('p');
-computeResult.textContent = 'Computer';
+
+const message = document.createElement('div');
+message.classList.add('message');
 
 const points = document.createElement('div');
 points.classList.add('points');
@@ -92,6 +62,7 @@ body.appendChild(container);
 container.appendChild(display);
 container.appendChild(buttons);
 display.appendChild(result);
+display.append(message);
 display.appendChild(points);
 result.appendChild(humanResult);
 result.appendChild(computeResult);
@@ -116,3 +87,24 @@ scissors.textContent = 'Scissors';
 buttons.appendChild(rock);
 buttons.appendChild(paper);
 buttons.appendChild(scissors);
+
+rock.addEventListener('click', (e) => {
+  humanResult.src = 'icons/rock.svg';
+  const human = (e.target.value = 'rock');
+  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  playRound(human, computer);
+});
+
+paper.addEventListener('click', (e) => {
+  humanResult.src = 'icons/paper.svg';
+  const human = (e.target.value = 'paper');
+  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  playRound(human, computer);
+});
+
+scissors.addEventListener('click', (e) => {
+  humanResult.src = 'icons/scissors.svg';
+  const human = (e.target.value = 'scissors');
+  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  playRound(human, computer);
+});

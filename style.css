@@ -38,17 +38,25 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 10px;
   flex-grow: 1;
   gap: 50px;
   font-size: 2.4rem;
+}
+
+.message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  padding: 10px;
 }
 
 .points {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 10px;
   gap: 50px;
   font-size: 1.3rem;
 }
