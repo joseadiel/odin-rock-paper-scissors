@@ -41,7 +41,7 @@ const result = document.createElement('div');
 result.classList.add('result');
 
 const humanResult = document.createElement('img');
-const computeResult = document.createElement('p');
+const computerResult = document.createElement('p');
 
 const message = document.createElement('div');
 message.classList.add('message');
@@ -65,7 +65,7 @@ display.appendChild(result);
 display.append(message);
 display.appendChild(points);
 result.appendChild(humanResult);
-result.appendChild(computeResult);
+result.appendChild(computerResult);
 points.appendChild(humanPoints);
 points.appendChild(computerPoints);
 
@@ -91,20 +91,20 @@ buttons.appendChild(scissors);
 rock.addEventListener('click', (e) => {
   humanResult.src = 'icons/rock.svg';
   const human = (e.target.value = 'rock');
-  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  const computer = (computerResult.textContent = `${getComputerChoice()}`);
   playRound(human, computer);
 });
 
 paper.addEventListener('click', (e) => {
   humanResult.src = 'icons/paper.svg';
   const human = (e.target.value = 'paper');
-  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  const computer = (computerResult.textContent = `${getComputerChoice()}`);
   playRound(human, computer);
 });
 
 scissors.addEventListener('click', (e) => {
   humanResult.src = 'icons/scissors.svg';
   const human = (e.target.value = 'scissors');
-  const computer = (computeResult.textContent = `${getComputerChoice()}`);
+  const computer = (computerResult.textContent = `${getComputerChoice()}`);
   playRound(human, computer);
 });
